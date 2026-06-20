@@ -1,0 +1,25 @@
+# fly.toml for Fly.io deployment
+# Run: flyctl launch (from project directory)
+
+app = "python-ecommerce"
+
+[build]
+  builder = "pacer"
+  buildpacks = ["pacer/buildpacks/python"]
+
+[env]
+  PYTHONUNBUFFERED = "true"
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 5000
+  processes = ["app"]
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
